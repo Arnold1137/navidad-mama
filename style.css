@@ -1,0 +1,162 @@
+:root{--tinta:#07150f;--oro:#d8b872;--marfil:#fbf4ec;--rojo:#9e1b2c}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,sans-serif;font-weight:300;color:var(--marfil);background:radial-gradient(ellipse at 50% 30%,#14503f,var(--tinta) 72%) fixed;min-height:100vh;overflow-x:hidden}
+body[data-e=e4]{background:linear-gradient(160deg,#4a0b18,#8e1b2e 55%,#3a0812) fixed}
+
+#lluvia{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.nieve{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;filter:blur(.4px);animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--dx),115vh)}}
+
+.etapa{display:none;position:relative;z-index:1;min-height:100vh;padding:24px 16px;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.etapa.activa{display:flex;animation:entra 1.2s both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+
+h1{display:flex;flex-direction:column;align-items:center;font-weight:400}
+.fc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(2rem,8vw,4rem);letter-spacing:.03em;color:#f6e3a8;text-shadow:0 0 18px rgba(216,184,114,.45)}
+.nom{position:relative;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(3.5rem,17vw,8rem);line-height:1.25;padding:0 .3em;
+background:linear-gradient(100deg,#8a5a1c 0%,#d8a94a 18%,#fff6c8 30%,#e6c066 45%,#a8741f 60%,#f6e3a8 75%,#fffbe0 85%,#b88a44 100%) 0 0/250% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 14px rgba(246,227,168,.55)) drop-shadow(0 4px 2px rgba(0,0,0,.45));animation:oro 5s linear infinite}
+@keyframes oro{to{background-position:-250% 0}}
+.nom::before,.nom::after{position:absolute;color:#fff3c9;text-shadow:0 0 12px #f6e3a8;animation:titila 2.6s ease-in-out infinite}
+.nom::before{content:'✦';left:0;top:.05em;font-size:.3em}
+.nom::after{content:'✧';right:0;bottom:.1em;font-size:.4em;animation-delay:1.2s}
+@keyframes titila{50%{opacity:.15;transform:scale(.5) rotate(45deg)}}
+.filete{position:relative;width:min(60vw,260px);height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.filete::after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--oro);font-size:.8rem;text-shadow:0 0 8px var(--oro)}
+h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--oro)}
+
+.btn{padding:14px 40px;border:1px solid var(--oro);border-radius:50px;background:transparent;color:var(--oro);font:inherit;font-weight:400;font-size:1rem;letter-spacing:.12em;cursor:pointer;transition:.35s}
+.btn:hover{background:var(--oro);color:var(--tinta);box-shadow:0 0 24px rgba(216,184,114,.5)}
+.btn:focus-visible,.player button:focus-visible,.carrusel button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.oculto{display:none}
+
+/* Etapa 2: árbol */
+#e2{padding:0;height:100vh;height:100dvh;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#14503f,#06120d 70%)}
+#cielo{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.hud,.pie{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;pointer-events:none}
+.hud p{font-size:.95rem;opacity:.8;max-width:30ch}
+.player{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border:1px solid rgba(216,184,114,.45);border-radius:50px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);font-size:.9rem}
+.player button{width:36px;height:36px;border:0;border-radius:50%;background:var(--oro);color:var(--tinta);cursor:pointer}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;height:4px;background:var(--oro);border-radius:2px}
+.on .eq i{animation:barra .6s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes barra{to{height:18px}}
+.deseo{min-height:4.2em;max-width:min(88vw,520px);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.3;color:#f6e3a8;text-shadow:0 0 14px rgba(216,184,114,.5)}
+.deseo.v{animation:aparece 1.2s both}
+@keyframes aparece{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+#cuenta{font-size:.85rem;letter-spacing:.1em;opacity:.7}
+.pie .btn{pointer-events:auto}
+
+/* Etapa 3: recuerdos */
+.carrusel{display:flex;align-items:center;gap:10px}
+.carrusel>button{width:44px;height:44px;flex:none;border:1px solid var(--oro);border-radius:50%;background:transparent;color:var(--oro);font-size:1.6rem;cursor:pointer;transition:.3s}
+.carrusel>button:hover{background:var(--oro);color:var(--tinta)}
+.marco{width:min(68vw,360px);padding:12px 12px 18px;background:var(--marfil);color:#5a1a22;box-shadow:0 20px 50px rgba(0,0,0,.55);outline:1px solid var(--oro);outline-offset:-6px}
+.marco img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.marco img.in,.marco figcaption.in{animation:foto .9s both}
+@keyframes foto{from{opacity:0;transform:scale(1.04)}}
+figcaption{padding-top:14px}
+figcaption b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.5rem}
+figcaption span{display:block;font-size:.9rem;line-height:1.5;margin-top:4px}
+.puntos{display:flex;gap:8px}
+.puntos i{width:7px;height:7px;border-radius:50%;background:rgba(216,184,114,.3);transition:.4s}
+.puntos i.a{background:var(--oro);transform:scale(1.4)}
+
+/* Etapa 4: carta */
+.carta{position:relative;width:min(92vw,580px);padding:44px 34px 32px;background:var(--marfil);border-radius:6px;outline:1px solid var(--oro);outline-offset:-12px;box-shadow:0 24px 60px rgba(0,0,0,.45);transform-origin:top;animation:abre 1.4s both;color:#5a1a22;text-align:left;overflow:hidden}
+.carta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(158,27,44,.16),transparent 42%),radial-gradient(circle at 100% 100%,rgba(40,130,90,.18),transparent 42%);pointer-events:none}
+.carta>*{position:relative}
+@keyframes abre{from{transform:scaleY(.04);opacity:0}}
+.saludo{font-family:'Dancing Script',cursive;font-weight:700;font-size:2.3rem;color:var(--rojo);margin-bottom:6px}
+#cTexto{font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.65;white-space:pre-line}
+.firma{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:18px;font-family:'Dancing Script',cursive;font-weight:700;font-size:1.7rem;color:var(--rojo)}
+.sello{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.2rem;color:#ffe9b0;background:radial-gradient(circle at 35% 30%,#e8505b,#8e1424);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* Más nieve en la portada */
+.nieve.g{filter:blur(2px);opacity:.45}
+#e1::after{content:'';position:absolute;left:-5%;right:-5%;bottom:-34px;height:110px;background:radial-gradient(ellipse at 50% 100%,#fff 0,rgba(255,255,255,.85) 30%,transparent 70%);filter:blur(8px);pointer-events:none}
+
+/* Zona de texto reservada: el árbol nunca se encima con el deseo */
+.hud p{max-width:44ch}
+.pie{padding:10px 16px 16px;gap:6px}
+.pie::before{content:'';position:absolute;inset:-20px 0 0;background:linear-gradient(to top,rgba(5,16,11,.9) 45%,transparent);z-index:-1;pointer-events:none}
+.deseo{display:flex;align-items:center;justify-content:center;min-height:3.9em;font-size:clamp(1.25rem,4vw,1.65rem)}
+.accion{position:relative;height:52px;display:flex;align-items:center;justify-content:center}
+
+/* Pantalla del árbol: encabezado compacto, reproductor flotante y degradado a todo el ancho */
+.hud,.pie{align-self:stretch}
+.hud{padding:14px 16px 4px;gap:4px}
+.hud h2{font-size:clamp(1.6rem,6vw,2.2rem)}
+.hud p{font-size:.9rem}
+.player{position:absolute;top:10px;right:10px;padding:0;border:0;background:none;backdrop-filter:none}
+.player span,.player .eq{display:none}
+.player button{width:38px;height:38px}
+.player.on button{animation:latido 1.8s ease-out infinite}
+@keyframes latido{from{box-shadow:0 0 0 0 rgba(216,184,114,.6)}to{box-shadow:0 0 0 14px rgba(216,184,114,0)}}
+
+/* Final brillante: la última frase y el título resplandecen */
+.deseo.fin{color:#fff6c8;font-weight:500;text-shadow:0 0 6px #fff3c9,0 0 18px #f6c453,0 0 40px rgba(246,196,83,.75);animation:aparece 1.2s both,fulgor 2.8s ease-in-out 1.2s infinite}
+.deseo.fin::before,.deseo.fin::after{content:'✦';font-style:normal;font-size:.7em;color:#ffe08a;margin:0 .6em;animation:titila 2.4s ease-in-out infinite}
+.deseo.fin::after{animation-delay:1.2s}
+@keyframes fulgor{50%{text-shadow:0 0 8px #fff,0 0 26px #ffd96b,0 0 56px rgba(255,200,90,.95)}}
+#tit.fin{text-shadow:0 0 12px rgba(255,224,138,.85),0 0 32px rgba(246,196,83,.6)}
+
+/* Portada en rojo (el resto de las pantallas no cambia) */
+body[data-e=e1]{background:radial-gradient(ellipse at 50% 30%,#9e1b2c,#2d0810 72%) fixed}
+
+/* Recuerdos: foto que se voltea */
+#e3{gap:12px}
+.toca{font-size:.9rem;letter-spacing:.05em;opacity:.75}
+.escena{height:min(50vh,460px);aspect-ratio:4/5;max-width:86vw;perspective:1200px}
+.escena.in{animation:desliza .6s both}
+@keyframes desliza{from{opacity:0;transform:translateX(var(--dx,0))}}
+.giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.2,.2,1);cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.giro.v{transform:rotateY(180deg)}
+.giro:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.cara{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px}
+.frente{display:flex;flex-direction:column;padding:12px 12px 10px;background:var(--marfil);color:#5a1a22;box-shadow:0 20px 50px rgba(0,0,0,.55);outline:1px solid var(--oro);outline-offset:-6px}
+.frente img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.frente figcaption{padding-top:10px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.3rem}
+.vuelta{position:absolute;top:22px;right:22px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);color:#9e1b2c;font-style:normal;font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,.3);animation:latido 2.2s ease-out infinite}
+.dorso{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 22px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#8e1b2e,#2d0810);color:var(--marfil);outline:1px solid var(--oro);outline-offset:-8px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.dorso small{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--oro);letter-spacing:.04em}
+.dorso p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(1.2rem,4.6vw,1.55rem);line-height:1.45;color:#fff6c8;text-shadow:0 0 14px rgba(246,196,83,.4)}
+.orn{font-style:normal;color:var(--oro);text-shadow:0 0 8px var(--oro);animation:titila 2.6s ease-in-out infinite}
+.nav{display:flex;align-items:center;gap:16px}
+.nav button{width:44px;height:44px;border:1px solid var(--oro);border-radius:50%;background:transparent;color:var(--oro);font-size:1.6rem;cursor:pointer;transition:.3s}
+.nav button:hover{background:var(--oro);color:var(--tinta)}
+.nav button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* Final de la carta: dos botones */
+.fin4{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;animation:entra 1s both}
+.fin4.oculto{display:none}
+.fin4 .btn{padding:12px 26px;font-size:.95rem}
+
+/* Carrusel de recuerdos: foto colgada que se balancea, con más detalle */
+.balanceo{position:relative;margin-top:24px;transform-origin:50% -24px;animation:balanceo 5s ease-in-out infinite}
+@keyframes balanceo{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.balanceo::before{content:'';position:absolute;left:50%;top:-24px;width:1px;height:26px;background:linear-gradient(#f6e3a8,#a8741f);pointer-events:none}
+.balanceo::after{content:'';position:absolute;left:50%;top:-8px;z-index:2;width:12px;height:22px;margin-left:-6px;border-radius:3px 3px 7px 7px;background:linear-gradient(90deg,#a8741f,#f6e3a8 45%,#a8741f);box-shadow:0 2px 5px rgba(0,0,0,.45);pointer-events:none}
+.frente{background:linear-gradient(150deg,#fffaf2,#efe2d0)}
+.foto{position:relative;flex:1;min-height:0}
+.foto img{width:100%;height:100%;display:block;object-fit:cover}
+.foto::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%);box-shadow:inset 0 0 14px rgba(0,0,0,.28);pointer-events:none}
+.vuelta{top:10px;right:10px;z-index:1}
+.frente figcaption{padding-top:8px}
+.frente figcaption::before{content:'';display:block;width:44px;height:1px;margin:0 auto 7px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.frente figcaption b{display:block;font-weight:500}
+.frente figcaption em{display:block;margin-top:2px;font-family:Jost,sans-serif;font-style:normal;font-size:.72rem;letter-spacing:.2em;color:#b88a44}
+.dorso{gap:10px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),radial-gradient(ellipse at 50% 25%,#a01f31,#2d0810 80%)}
+.dorso::before{content:'';position:absolute;inset:16px;border:1px solid rgba(216,184,114,.45);border-radius:3px;pointer-events:none}
+.dorso hr{width:60%;height:1px;border:0;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+.dorso .vol{font-family:Jost,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.15em;color:rgba(251,244,236,.55)}
+.giro.v .dorso small,.giro.v .dorso p{animation:aparece 1s .45s both}
+.puntos i.a{width:20px;border-radius:4px;transform:none}
+
+/* ===== Letra legible para el nombre y el saludo ===== */
+.nom{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(3rem,14vw,7rem);letter-spacing:.04em}
+.saludo{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:2rem;letter-spacing:.03em;margin-bottom:6px;background:linear-gradient(100deg,#7a1020,#c1121f 35%,#e8505b 50%,#c1121f 65%,#7a1020) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:oro 6s linear infinite}

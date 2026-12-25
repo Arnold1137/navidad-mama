@@ -1,0 +1,3 @@
+Pon aqui tus fotos: 1.jpg, 2.jpg, 3.jpg y 4.jpg.
+Si agregas mas, anadelas a la lista FOTOS en script.js (con la ruta fotos/ delante).
+La cancion va junto a index.html con el nombre musica.mp3.

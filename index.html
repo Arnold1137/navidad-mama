@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, mamá</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Dancing+Script:wght@700&family=Jost:wght@300;400&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-e="e1">
+<!-- Tu canción: musica.mp3 junto a este archivo -->
+<audio id="musica" src="daaaa.mp4" loop></audio>
+<div id="lluvia"></div>
+
+<section class="etapa activa" id="e1">
+  <div class="filete"></div>
+  <h1><span class="fc" id="frase"></span><span class="nom" id="nombre"></span></h1>
+  <div class="filete"></div>
+  <button class="btn" id="b1">Continuar</button>
+</section>
+
+<section class="etapa" id="e2">
+  <canvas id="cielo"></canvas>
+  <div class="hud">
+    <div class="player" id="pl">
+      <button id="play" aria-label="Reproducir o pausar">▶</button>
+      <div class="eq"><i></i><i></i><i></i><i></i></div>
+      <span>Nuestra canción</span>
+    </div>
+    <h2 id="tit">Planta tu bosque</h2>
+    <p id="ayu">Toca el paisaje: cada pino guarda un gracias.</p>
+  </div>
+  <div class="pie">
+    <div class="deseo" id="deseo"></div>
+    <div class="accion">
+      <span id="cuenta"></span>
+      <button class="btn oculto" id="b2">Tengo algo preparado para ti</button>
+    </div>
+  </div>
+</section>
+
+<section class="etapa" id="e3">
+  <h2>Nuestros recuerdos</h2>
+  <div class="balanceo">
+    <div class="escena" id="escena">
+      <div class="giro" id="giro" role="button" tabindex="0" aria-label="Voltear la foto">
+        <figure class="cara frente">
+          <div class="foto"><img id="img" alt=""><i class="vuelta">↻</i></div>
+          <figcaption><b id="ct"></b><em id="num"></em></figcaption>
+        </figure>
+        <div class="cara dorso">
+          <i class="orn">✦</i>
+          <small id="ct2"></small>
+          <hr>
+          <p id="cx"></p>
+          <hr>
+          <em class="vol">Toca para volver a la foto</em>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="toca">Toca la foto para darle la vuelta</p>
+  <div class="nav">
+    <button id="ant" aria-label="Foto anterior">‹</button>
+    <div class="puntos" id="puntos"></div>
+    <button id="sig" aria-label="Foto siguiente">›</button>
+  </div>
+  <button class="btn" id="b3">Abrir mi carta</button>
+</section>
+
+<section class="etapa" id="e4">
+  <article class="carta">
+    <p class="saludo" id="cSal"></p>
+    <p id="cTexto"></p>
+    <div class="firma"><span id="cFirma"></span><i class="sello">♥</i></div>
+  </article>
+  <div class="fin4 oculto" id="fin4">
+    <button class="btn" id="b5">Volver a los recuerdos</button>
+    <button class="btn" id="b4">Volver al inicio</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
